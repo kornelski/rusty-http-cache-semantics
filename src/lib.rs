@@ -59,7 +59,7 @@ fn parse_cache_control<'a>(headers: impl IntoIterator<Item = &'a HeaderValue>) -
                 continue;
             }
             let mut kv = part.splitn(2, '=');
-            let k = kv.next().unwrap().trim();
+            let k = kv.next().unwrap().trim().to_ascii_lowercase();
             if k.is_empty() {
                 continue;
             }
